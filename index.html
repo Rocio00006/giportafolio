@@ -118,7 +118,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--blue2);outline-offs
 .preview{margin-top:34px}
 .preview h3{font-size:22px;margin-bottom:14px}
 .preview+.preview{margin-top:40px}
-.pdfview{width:100%;height:75vh;min-height:460px;max-height:900px;border:3px solid var(--ink);border-radius:16px;background:#fff;display:block}
+.preview-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.preview-col .flag{display:inline-block;font-weight:800;font-size:13px;color:#fff;border-radius:99px;padding:3px 12px;margin-bottom:8px;background:var(--blue)}
+.preview-col.spa .flag{background:var(--red)}
+.pdfview{width:100%;height:65vh;min-height:380px;max-height:760px;border:3px solid var(--ink);border-radius:16px;background:#fff;display:block}
+@media(max-width:900px){.preview-pair{grid-template-columns:minmax(0,1fr)}}
 /* contact */
 .contact{background:var(--red);color:var(--cream);text-align:center;position:relative;overflow:hidden}
 .contact .disp{color:var(--cream);font-size:clamp(56px,10vw,124px)}
@@ -367,13 +371,17 @@ footer{background:var(--ink);color:var(--y1);text-align:center;padding:22px;font
 
     <div class="preview">
       <h3><span class="en">CV preview</span><span class="es">Vista previa del CV</span></h3>
-      <iframe class="pdfview en" src="cv/English_Teacher_CV_Rocio_Sandoval_EN.pdf" title="English Teacher CV"></iframe>
-      <iframe class="pdfview es" src="cv/CV_Docente_Ingles_Rocio_Sandoval_ES.pdf" title="CV Docente de Inglés"></iframe>
+      <div class="preview-pair">
+        <div class="preview-col"><span class="flag">English</span><iframe class="pdfview" src="cv/English_Teacher_CV_Rocio_Sandoval_EN.pdf" title="English Teacher CV"></iframe></div>
+        <div class="preview-col spa"><span class="flag">Español</span><iframe class="pdfview" src="cv/CV_Docente_Ingles_Rocio_Sandoval_ES.pdf" title="CV Docente de Inglés"></iframe></div>
+      </div>
     </div>
     <div class="preview">
       <h3><span class="en">Resume preview</span><span class="es">Vista previa de la hoja de vida</span></h3>
-      <iframe class="pdfview en" src="cv/Resume_Rocio_Sandoval_EN.pdf" title="Resume"></iframe>
-      <iframe class="pdfview es" src="cv/Hoja_de_Vida_Rocio_Sandoval_ES.pdf" title="Hoja de vida"></iframe>
+      <div class="preview-pair">
+        <div class="preview-col"><span class="flag">English</span><iframe class="pdfview" src="cv/Resume_Rocio_Sandoval_EN.pdf" title="Resume"></iframe></div>
+        <div class="preview-col spa"><span class="flag">Español</span><iframe class="pdfview" src="cv/Hoja_de_Vida_Rocio_Sandoval_ES.pdf" title="Hoja de vida"></iframe></div>
+      </div>
     </div>
   </div>
 </section>
